@@ -3,201 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bjorn Hermono | Personal Website</title>
-
-  <!-- Meta -->
-  <meta name="description" content="Personal website for projects, resume, and contact." />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <title>Bjorn Hermono</title>
+  <meta name="description" content="Bjorn Hermono — CS student at UC Santa Barbara, rocketry enthusiast, and gym rat" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #020617;
+      --surface: #0f172a;
       --card: #111827;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
       --accent: #38bdf8;
-      --radius: 1rem;
+      --accent2: #818cf8;
+      --green: #34d399;
+      --radius: 0.875rem;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(180deg, #020617, #0f172a);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    a {
-      color: var(--accent);
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav .links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav .links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    nav .links a:hover {
+      color: var(--text);
       text-decoration: none;
     }
 
-    header {
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 3rem;
-      font-weight: 700;
-    }
-
-    header p {
-      margin-top: 1rem;
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    nav {
+    /* HERO */
+    .hero {
+      min-height: 90vh;
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 2rem;
-      margin-top: 2rem;
-      font-weight: 500;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(56,189,248,0.12), transparent);
     }
 
+    .hero-inner { max-width: 700px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.25);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--muted);
+      text-decoration: none;
+    }
+
+    /* MAIN */
     main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 2rem 1.5rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
     }
 
     section {
-      margin-bottom: 4rem;
+      margin-bottom: 5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
     }
 
     section h2 {
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-      border-left: 4px solid var(--accent);
-      padding-left: 1rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
     }
 
-    .card-grid {
+    /* ABOUT */
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
     }
 
-    .card {
+    .about-card {
       background: var(--card);
-      padding: 1.5rem;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 1.4rem 1.6rem;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
+    .about-card .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
     }
 
-    .skills {
+    .about-card .value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* EXPERIENCE */
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .timeline-item:hover {
+      border-color: rgba(56,189,248,0.35);
+      transform: translateX(4px);
+    }
+
+    .timeline-header {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      margin-bottom: 0.3rem;
     }
 
-    .skill {
-      background: #020617;
-      border: 1px solid #1e293b;
-      padding: 0.4rem 0.8rem;
+    .timeline-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .timeline-meta {
+      text-align: right;
+    }
+
+    .timeline-meta .date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .timeline-meta .location {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline-role {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover { border-color: rgba(129,140,248,0.4); }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .edu-row h3 { font-size: 1.05rem; font-weight: 700; }
+
+    .edu-row .degree {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .edu-row .location,
+    .edu-row .grad {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .edu-coursework {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(129,140,248,0.1);
+      border: 1px solid rgba(129,140,248,0.25);
+      color: var(--accent2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      margin-right: 0.4rem;
+      margin-top: 0.4rem;
     }
 
+    .tag-green {
+      background: rgba(52,211,153,0.1);
+      border-color: rgba(52,211,153,0.25);
+      color: var(--green);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+    }
+
+    .skill-group h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .contact-item:hover { border-color: rgba(56,189,248,0.35); }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(56,189,248,0.1);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .contact-item a { color: var(--text); font-weight: 500; }
+    .contact-item a:hover { color: var(--accent); text-decoration: none; }
+    .contact-sub { font-size: 0.78rem; color: var(--muted); }
+
+    /* FOOTER */
     footer {
       text-align: center;
       padding: 2rem 1rem;
-      border-top: 1px solid #1e293b;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    footer a {
-      margin: 0 0.5rem;
-    }
-
-    @media (max-width: 640px) {
-      header h1 {
-        font-size: 2.2rem;
-      }
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav .links { gap: 1.2rem; font-size: 0.82rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .timeline-header { flex-direction: column; }
+      .timeline-meta { text-align: left; }
+      .edu-card { flex-direction: column; }
+      .edu-right { text-align: left; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Bjorn Hermono</h1>
-    <p>UCSB Computer Science Student</p>
-    <nav>
+  <nav>
+    <a href="#" class="logo">BH</a>
+    <div class="links">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
       <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Open to opportunities</div>
+      <h1>Bjorn Hermono</h1>
+      <p>CS student at UC Santa Barbara, rocketry enthusiast, and gym rat.</p>
+      <div class="hero-links">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+<a href="https://github.com/bhermono1" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
 
   <main>
+
     <section id="about">
-      <h2>About Me</h2>
-      <p>
-        in progress
-        
+      <div class="section-label">About</div>
+      <h2>A little about me</h2>
+      <p class="about-text">
+        I'm a Computer Science student at UC Santa Barbara with a 3.62 GPA. Currently contributing to the Gaucho Rocket Project, where I work on ground control station software and embedded firmware. I'm also a very active person, for example, I'm a member of UCSB Wrestling, passionate about pumping iron at the gym, and enjoy camping.
       </p>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="card-grid">
-        <div class="card">
-          <h3>Project One</h3>
-          <p>in progress</p>
+    <section id="experience">
+      <div class="section-label">Experience</div>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Gaucho Rocket Project</h3>
+            <div class="timeline-meta">
+              <div class="date">Sep 2025 – Present</div>
+              <div class="location">Santa Barbara, CA</div>
+            </div>
+          </div>
+          <div class="timeline-role">Software Developer</div>
+          <ul class="timeline-bullets">
+            <li>Contributed to shared codebase through collaborative development with a team of engineers using GitHub.</li>
+            <li>Developed rocket compatibility features for Ground Control Station (GCS) software in C/C++.</li>
+            <li>Contributed to MCU firmware development, supporting communication between onboard systems and ground station.</li>
+          </ul>
         </div>
-        
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>AutoZone</h3>
+            <div class="timeline-meta">
+              <div class="date">May 2025 – May 2026</div>
+              <div class="location">Goleta, CA</div>
+            </div>
+          </div>
+          <div class="timeline-role">Retail Sales Associate</div>
+          <ul class="timeline-bullets">
+            <li>Collaborated with a team of 6+ associates to deliver knowledgeable, fast service in a high-traffic retail environment.</li>
+            <li>Performed complimentary battery testing and installation, wiper blade replacement, and headlight swaps, driving customer satisfaction and repeat business.</li>
+          </ul>
+        </div>
+
       </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="skills">
-        <span class="skill">C++</span>
-        <span class="skill">Python</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">HTML</span>
+    <section id="education">
+      <div class="section-label">Education</div>
+      <h2>Academic background</h2>
+      <div class="edu-grid">
+
+        <div class="edu-card">
+          <div class="edu-row">
+            <h3>UC Santa Barbara</h3>
+            <span class="location">Santa Barbara, CA</span>
+          </div>
+          <div class="edu-row">
+            <div class="degree">B.S. Computer Science &nbsp;·&nbsp; GPA 3.62</div>
+            <span class="grad">Graduating June 2028</span>
+          </div>
+          <div class="edu-coursework">
+            Relevant Coursework:
+            <span class="tag">Object-Oriented Programming</span>
+            <span class="tag">Computer Architecture</span>
+            <span class="tag">Data Structures & Algorithms</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-row">
+            <h3>Buchanan High School</h3>
+            <span class="location">Clovis, CA</span>
+          </div>
+          <div class="edu-row">
+            <div class="degree">GPA 4.57 &nbsp;·&nbsp; Class Rank 9 of 614</div>
+            <span class="grad">Graduated June 2024</span>
+          </div>
+          <div class="edu-coursework">
+            Awards:
+            <span class="tag tag-green">Block B Award</span>
+            <span class="tag tag-green">AP Scholar</span>
+            <span class="tag tag-green">Denae S. Hansen Memorial Scholarship</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+<section id="skills">
+      <div class="section-label">Skills</div>
+      <h2>What I work with</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Programming</h4>
+          <div class="pill-group">
+            <span class="pill">C++</span>
+            <span class="pill">C</span>
+            <span class="pill">Python</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">HTML / CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Tools & Concepts</h4>
+          <div class="pill-group">
+            <span class="pill">Git / GitHub</span>
+            <span class="pill">Embedded Systems</span>
+            <span class="pill">OOP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="pill-group">
+            <span class="pill">English</span>
+            <span class="pill">Bahasa Indonesia (Intermediate)</span>
+            <span class="pill">Spanish (Beginner)</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <p>
-        Email: <a href="mailto:hermonobjorn@gmail.com">hermonobjorn@gmail.com</a><br />
-        GitHub: <a href="https://github.com/bhermono1">github.com/bhermono1</a><br />
-        LinkedIn: <a href="https://linkedin.com/in/bjorn-hermono">linkedin.com/in/bjorn-hermono-3739ba323</a>
-      </p>
+      <div class="section-label">Contact</div>
+      <h2>Get in touch</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <a href="mailto:hermonobjorn@gmail.com">hermonobjorn@gmail.com</a>
+            <div class="contact-sub">Email</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⌥</div>
+          <div>
+            <a href="https://github.com/bhermono1" target="_blank">github.com/bhermono1</a>
+            <div class="contact-sub">GitHub</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">in</div>
+          <div>
+            <a href="https://linkedin.com/in/bjorn-hermono-3739ba323" target="_blank">bjorn-hermono</a>
+            <div class="contact-sub">LinkedIn</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">☏</div>
+          <div>
+            <a href="tel:5597760000">(559) 776-0000</a>
+            <div class="contact-sub">Phone</div>
+          </div>
+        </div>
+      </div>
     </section>
+
   </main>
 
   <footer>
-    <p>© 2025 Bjorn Hermono</p>
+    <p>© 2026 Bjorn Hermono &nbsp;·&nbsp; <a href="Resume1.pdf" target="_blank">Resume PDF</a></p>
   </footer>
 
 </body>
