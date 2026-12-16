@@ -35,54 +35,45 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
+    /* PAGE TOGGLE BUTTON */
+    .page-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid rgba(56,189,248,0.3);
+      background: rgba(2,6,23,0.85);
+      color: var(--accent);
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
 
-    nav .logo {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
+    .page-toggle:hover {
+      background: rgba(56,189,248,0.1);
+      border-color: rgba(56,189,248,0.6);
     }
 
-    nav .links {
-      display: flex;
-      gap: 2rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    nav .links a {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    nav .links a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
 
     /* HERO */
     .hero {
-      min-height: 90vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 4rem 1.5rem;
+      padding: 5rem 1.5rem 4rem;
       background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(56,189,248,0.12), transparent);
     }
 
@@ -363,39 +354,66 @@
       color: var(--green);
     }
 
-    /* SKILLS */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* PROJECTS */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
       gap: 1.25rem;
     }
 
-    .skill-group {
+    .project-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.4rem 1.6rem;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .skill-group h4 {
-      font-size: 0.78rem;
+    .project-card:hover {
+      border-color: rgba(56,189,248,0.35);
+      transform: translateX(4px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-header h3 {
+      font-size: 1.05rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 0.85rem;
     }
 
-    .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .project-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
 
-    .pill {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.3rem 0.75rem;
+    .project-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .project-links a:hover {
+      background: rgba(56,189,248,0.1);
+      text-decoration: none;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
     }
 
     /* CONTACT */
@@ -435,6 +453,29 @@
     .contact-item a:hover { color: var(--accent); text-decoration: none; }
     .contact-sub { font-size: 0.78rem; color: var(--muted); }
 
+    /* RESUME PAGE HERO */
+    .resume-hero {
+      padding: 6rem 1.5rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .resume-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .resume-hero p {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
     /* FOOTER */
     footer {
       text-align: center;
@@ -446,7 +487,6 @@
 
     /* RESPONSIVE */
     @media (max-width: 600px) {
-      nav .links { gap: 1.2rem; font-size: 0.82rem; }
       .about-grid { grid-template-columns: 1fr; }
       .timeline-header { flex-direction: column; }
       .timeline-meta { text-align: left; }
@@ -457,17 +497,10 @@
 </head>
 <body>
 
-  <nav>
-    <a href="#" class="logo">BH</a>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#interests">Interests</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+<button class="page-toggle" id="pageToggle" onclick="togglePage()">Resume →</button>
+
+<!-- PAGE 1: Main -->
+<div class="page active" id="page-main">
 
   <section class="hero">
     <div class="hero-inner">
@@ -476,132 +509,37 @@
       <p>CS student at UC Santa Barbara, rocketry enthusiast, and gym rat.</p>
       <div class="hero-links">
         <a href="#contact" class="btn btn-primary">Get in touch</a>
-<a href="https://github.com/bhermono1" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://github.com/bhermono1" target="_blank" class="btn btn-outline">GitHub</a>
       </div>
     </div>
   </section>
 
   <main>
 
-    <section id="about">
-      <div class="section-label">About</div>
-      <h2>A little about me</h2>
-      <p class="about-text">
-        I'm a Computer Science student at UC Santa Barbara with a 3.62 GPA. Currently contributing to the Gaucho Rocket Project, where I work on ground control station software and embedded firmware. I'm also a very active person, for example, I'm a member of UCSB Wrestling, passionate about pumping iron at the gym, and enjoy camping.
-      </p>
-    </section>
+<section id="projects">
+      <div class="section-label">Projects</div>
+      <h2>Things I've built</h2>
+      <div class="projects-grid">
 
-    <section id="experience">
-      <div class="section-label">Experience</div>
-      <h2>Where I've worked</h2>
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Gaucho Rocket Project</h3>
-            <div class="timeline-meta">
-              <div class="date">Sep 2025 – Present</div>
-              <div class="location">Santa Barbara, CA</div>
+        <div class="project-card">
+          <div class="project-header">
+            <h3>ASL Hand Tracker</h3>
+            <div class="project-links">
+              <a href="https://github.com/bhermono1/ASL-Hand-Tracker" target="_blank">GitHub →</a>
             </div>
           </div>
-          <div class="timeline-role">Software Developer</div>
-          <ul class="timeline-bullets">
-            <li>Contributed to shared codebase through collaborative development with a team of engineers using GitHub.</li>
-            <li>Developed rocket compatibility features for Ground Control Station (GCS) software in C/C++.</li>
-            <li>Contributed to MCU firmware development, supporting communication between onboard systems and ground station.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>AutoZone</h3>
-            <div class="timeline-meta">
-              <div class="date">May 2025 – May 2026</div>
-              <div class="location">Goleta, CA</div>
-            </div>
-          </div>
-          <div class="timeline-role">Retail Sales Associate</div>
-          <ul class="timeline-bullets">
-            <li>Collaborated with a team of 6+ associates to deliver knowledgeable, fast service in a high-traffic retail environment.</li>
-            <li>Performed complimentary battery testing and installation, wiper blade replacement, and headlight swaps, driving customer satisfaction and repeat business.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="section-label">Education</div>
-      <h2>Academic background</h2>
-      <div class="edu-grid">
-
-        <div class="edu-card">
-          <div class="edu-row">
-            <h3>UC Santa Barbara</h3>
-            <span class="location">Santa Barbara, CA</span>
-          </div>
-          <div class="edu-row">
-            <div class="degree">B.S. Computer Science &nbsp;·&nbsp; GPA 3.62</div>
-            <span class="grad">Graduating June 2028</span>
-          </div>
-          <div class="edu-coursework">
-            Relevant Coursework:
-            <span class="tag">Object-Oriented Programming</span>
-            <span class="tag">Computer Architecture</span>
-            <span class="tag">Data Structures & Algorithms</span>
+          <p class="project-desc">
+            A real-time ASL letter detector that runs on your webcam. Tracks 21 hand landmarks per hand via MediaPipe and classifies them into ASL alphabet letters using a geometric rule-based system — no ML training required. Holds a sign steady for ~20 frames to commit it to a running text buffer.
+          </p>
+          <img src="asl_screenshot.png" alt="ASL Hand Tracker screenshot" style="width:100%;border-radius:0.5rem;margin-bottom:1rem;border:1px solid var(--border);" />
+          <div>
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">MediaPipe</span>
+            <span class="tag">Computer Vision</span>
           </div>
         </div>
 
-        <div class="edu-card">
-          <div class="edu-row">
-            <h3>Buchanan High School</h3>
-            <span class="location">Clovis, CA</span>
-          </div>
-          <div class="edu-row">
-            <div class="degree">GPA 4.57 &nbsp;·&nbsp; Class Rank 9 of 614</div>
-            <span class="grad">Graduated June 2024</span>
-          </div>
-          <div class="edu-coursework">
-            Awards:
-            <span class="tag tag-green">Block B Award</span>
-            <span class="tag tag-green">AP Scholar</span>
-            <span class="tag tag-green">Denae S. Hansen Memorial Scholarship</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-<section id="skills">
-      <div class="section-label">Skills</div>
-      <h2>What I work with</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h4>Programming</h4>
-          <div class="pill-group">
-            <span class="pill">C++</span>
-            <span class="pill">C</span>
-            <span class="pill">Python</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">HTML / CSS</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Tools & Concepts</h4>
-          <div class="pill-group">
-            <span class="pill">Git / GitHub</span>
-            <span class="pill">Embedded Systems</span>
-            <span class="pill">OOP</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Languages</h4>
-          <div class="pill-group">
-            <span class="pill">English</span>
-            <span class="pill">Bahasa Indonesia (Intermediate)</span>
-            <span class="pill">Spanish (Beginner)</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -643,8 +581,140 @@
   </main>
 
   <footer>
-    <p> © 2026 Bjorn Hermono </p>
+    <p>© 2026 Bjorn Hermono</p>
   </footer>
+
+</div>
+
+<!-- PAGE 2: Resume -->
+<div class="page" id="page-resume">
+
+  <div class="resume-hero">
+    <div class="section-label">Resume</div>
+    <h1>Experience & Education</h1>
+    <p>Where I've worked and studied.</p>
+  </div>
+
+  <main>
+
+    <section id="experience">
+      <div class="section-label">Experience</div>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>I-Sing Karaoke and Cafe</h3>
+            <div class="timeline-meta">
+              <div class="date">Jun 2026 – Present</div>
+              <div class="location">Clovis, CA</div>
+            </div>
+          </div>
+          <div class="timeline-role">Construction, Setup, and Seasonal Employee</div>
+          <ul class="timeline-bullets">
+            <li>Assisting in the construction of a private room karaoke restaurant — painting, paneling, furnishing, installing lighting and hardware, decorating, and cleaning.</li>
+            <li>Contributing to website development and digital assets.</li>
+            <li>Serving food and drink, preparing coffee and matcha lattes, teamwork and customer service.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Gaucho Rocket Project</h3>
+            <div class="timeline-meta">
+              <div class="date">Sep 2025 – Present</div>
+              <div class="location">Santa Barbara, CA</div>
+            </div>
+          </div>
+          <div class="timeline-role">Software Development</div>
+          <ul class="timeline-bullets">
+            <li>Contributed to shared codebase through collaborative development with a team of engineers using GitHub.</li>
+            <li>Developed rocket compatibility features for Ground Control Station software in C/C++.</li>
+            <li>Rocket simulation development and data extraction.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>AutoZone</h3>
+            <div class="timeline-meta">
+              <div class="date">May 2025 – May 2026</div>
+              <div class="location">Goleta, CA</div>
+            </div>
+          </div>
+          <div class="timeline-role">Retail Sales Associate</div>
+          <ul class="timeline-bullets">
+            <li>Collaborated with a team of 6+ associates to deliver knowledgeable, fast service in a high-traffic retail environment.</li>
+            <li>Performed complimentary battery testing and installation, wiper blade replacement, and headlight swaps, driving customer satisfaction and repeat business.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-label">Education</div>
+      <h2>Academic background</h2>
+      <div class="edu-grid">
+
+        <div class="edu-card">
+          <div class="edu-row">
+            <h3>UC Santa Barbara</h3>
+            <span class="location">Santa Barbara, CA</span>
+          </div>
+          <div class="edu-row">
+            <div class="degree">B.S. Computer Science &nbsp;·&nbsp; GPA 3.55</div>
+            <span class="grad">Graduating June 2028</span>
+          </div>
+          <div class="edu-coursework">
+            Relevant Coursework:
+            <span class="tag">Object-Oriented Programming</span>
+            <span class="tag">Computer Architecture</span>
+            <span class="tag">Data Structures & Algorithms</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-row">
+            <h3>Buchanan High School</h3>
+            <span class="location">Clovis, CA</span>
+          </div>
+          <div class="edu-row">
+            <div class="degree">GPA 4.57 &nbsp;·&nbsp; Class Rank 9 of 614</div>
+            <span class="grad">Graduated June 2024</span>
+          </div>
+          <div class="edu-coursework">
+            Awards:
+            <span class="tag tag-green">Block B Award</span>
+            <span class="tag tag-green">AP Scholar</span>
+            <span class="tag tag-green">Denae S. Hansen Memorial Scholarship</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Bjorn Hermono</p>
+  </footer>
+
+</div>
+
+<script>
+  function togglePage() {
+    const main = document.getElementById('page-main');
+    const resume = document.getElementById('page-resume');
+    const btn = document.getElementById('pageToggle');
+    const onMain = main.classList.contains('active');
+
+    main.classList.toggle('active', !onMain);
+    resume.classList.toggle('active', onMain);
+    btn.textContent = onMain ? '← Home' : 'Resume →';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
 
 </body>
 </html>
